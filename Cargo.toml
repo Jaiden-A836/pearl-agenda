@@ -1,0 +1,28 @@
+[package]
+name = "pearl-agenda"
+version = "0.1.0"
+edition = "2021"
+description = "Pearl Agenda is a workflow helper built in Rust that keeps a list of Inventory Log in a JSON Lines Store file and finds them with Priority Sorter. It opens in a browser window, also works from the terminal, has no dependencies and is covered by tests."
+license = "MIT"
+readme = "README.md"
+
+[lib]
+name = "pearl_agenda"
+path = "src/lib.rs"
+
+[[bin]]
+name = "pearl-agenda"
+path = "src/main.rs"
+
+[lints.rust]
+unsafe_code = "forbid"
+
+[profile.dev]
+opt-level = 2
+
+[profile.release]
+opt-level = 3
+lto = "thin"
+codegen-units = 1
+strip = true
+panic = "abort"
